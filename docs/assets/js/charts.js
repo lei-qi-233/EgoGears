@@ -230,42 +230,6 @@
     slope(); slopeSide();
   }
 
-  /* 5.2 leaderboards (Tables 2 and 3) */
-  const NOTES = {
-    single: "Obj. = objects and attributes · Sp. = ego-relative spatial relations · Tr. = trajectory · SC = single-choice · MS = multi-select",
-    multi: "W = whole-video · MC = multi-caption multi-clip · AN = anonymous multi-clip · CV = cross-video · CR = cross-recording"
-  };
-  let bSplit = "single", bSort = -1, bDir = -1;
-  function board() {
-    const rows = bSplit === "single" ? EG.table2 : EG.table3, cols = bSplit === "single" ? EG.t2cols : EG.t3cols;
-    let order = rows.map((r, i) => i);
-    if (bSort >= 0) order.sort((a, b) => (rows[a][4 + bSort] - rows[b][4 + bSort]) * bDir);
-    const t = $("#board");
-    t.innerHTML = "<thead><tr><th class='rk'>#</th><th data-k='-1' class='srt" + (bSort < 0 ? " on" : "") + "'>Configuration</th><th>Mode</th>" +
-      cols.map((c, i) => "<th class='n srt" + (bSort === i ? " on " + (bDir < 0 ? "desc" : "asc") : "") + "' data-k='" + i + "'>" + c + "</th>").join("") + "</tr></thead><tbody>" +
-      order.map((ri, n) => {
-        const r = rows[ri], mode = r[2];
-        return "<tr><td class='rk'>" + (bSort >= 0 ? n + 1 : "") + "</td><td class='nm'><i class='fam' style='background:" + EG.famVar(r[0]) + "'></i><span>" + r[0] + "</span> " + r[1] + "</td>" +
-          "<td><span class='mode m-" + mode.replace("+", "p") + "'>" + (mode === "API+" ? "API&dagger;" : mode) + "</span></td>" +
-          r.slice(4).map((v, i) => "<td class='n" + (i === 0 ? " all" : "") + "'><span class='cellbar' style='--w:" + v + "%'></span><b>" + fmt(v) + "</b></td>").join("") + "</tr>";
-      }).join("") + "</tbody>";
-    $$("th.srt", t).forEach(th => th.addEventListener("click", () => {
-      const k = +th.dataset.k;
-      if (k < 0) { bSort = -1; } else if (bSort === k) { bDir = -bDir; } else { bSort = k; bDir = -1; }
-      board();
-    }));
-    $("#boardNotes").innerHTML = "<p>" + NOTES[bSplit] + "</p><p>T = Thinking (reasoning on) · D = Direct (reasoning off) · &dagger; temperature-1 API supplement; the original leaderboard uses temperature 0. Supplements are not part of the 20-configuration comparison above.</p>" +
-      "<p>Candidate questions were generated and partly verified with Gemini models; see the limitations at the end of the page.</p>" +
-      (bSplit === "multi" ? "<p>Gemini also took part in adjudicating 322 multi-video questions. On the 445 multi-video questions whose reference answers human reviewers confirmed, the ranking of the 31 original configurations is nearly unchanged (Spearman &rho; = 0.99). <span class='mono'>App. C.6, Table 11</span></p>" : "");
-  }
-  function boardInit() {
-    $$("#boardTabs button").forEach(b => b.addEventListener("click", () => {
-      bSplit = b.dataset.split; bSort = -1; bDir = -1;
-      $$("#boardTabs button").forEach(q => q.classList.toggle("on", q === b)); board();
-    }));
-    board();
-  }
-
   /* 5.3 capability heatmap (Table 10) */
   function heat() {
     const box = $("#heat"), cols = EG.t10cols, rnd = EG.table10random;
@@ -342,7 +306,7 @@
   const responsive = [slope, cond, reason, units, clipsChart];
   document.addEventListener("DOMContentLoaded", () => {
     minis.forEach(f => f()); coverage(); datasetBits();
-    slopeInit(); boardInit(); heat(); cond(); reason(); units();
+    slopeInit(); heat(); cond(); reason(); units();
     let w = innerWidth, t = 0;
     addEventListener("resize", () => {
       if (innerWidth === w) return; w = innerWidth;

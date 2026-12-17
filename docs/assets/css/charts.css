@@ -1,4 +1,4 @@
-/* EgoGears — charts: SVG primitives, slope chart, leaderboard, heatmap */
+/* EgoGears — charts: SVG primitives, slope chart, heatmap */
 
 svg.chart{display:block;width:100%;height:auto;overflow:visible}
 .chart text{font-family:var(--mono);fill:var(--muted)}
@@ -68,31 +68,13 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
 .slope-list .gap i{display:block;height:100%;background:var(--route);border-radius:1px}
 .slope-list b{font:600 12px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
 
-/* ---------- leaderboard ---------- */
-.board{min-width:720px;font-size:14.5px}
-.board th{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--ink);white-space:nowrap;user-select:none}
-.board th.n{text-align:right}
-.board th.srt{cursor:pointer}
-.board th.srt:hover{color:var(--ink)}
-.board th.on{color:var(--route)}
-.board th.desc:after{content:" ▾"} .board th.asc:after{content:" ▴"}
-.board td{padding:7px 10px;border-bottom:1px dashed var(--line-2);white-space:nowrap}
-.board tbody tr:hover td{background:var(--paper-3)}
-.board .rk{width:30px;color:var(--muted);font:500 11px var(--mono)}
-.board .nm span,.heat-t .nm span{color:var(--muted)}
+/* ---------- model and mode marks ---------- */
+.heat-t .nm span{color:var(--muted)}
 .fam{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:9px;vertical-align:middle}
-.board td.n{position:relative;text-align:right;font-variant-numeric:tabular-nums;min-width:74px}
-.board td.n b{position:relative;font:500 13.5px var(--mono)}
-.board td.all b{font-weight:600}
-.cellbar{position:absolute;left:8px;right:8px;bottom:4px;height:3px;background:linear-gradient(90deg,var(--ink-2) var(--w),transparent var(--w));opacity:.3;border-radius:1px}
-.board td.all .cellbar{opacity:1;background:linear-gradient(90deg,var(--route) var(--w),var(--paper-3) var(--w))}
 .mode{display:inline-block;font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:2px;border:1.2px solid var(--ink-2);min-width:22px;text-align:center}
 .mode.m-T{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .mode.m-API,.mode.m-APIp{border-style:dashed}
 .scroll-hint{display:none;font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--route);margin-top:12px}
-.board-notes{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
-.board-notes p+p{margin-top:5px}
-.board-notes .mono{font-size:10px;margin-left:4px}
 
 /* ---------- heatmap ---------- */
 .heat-t{min-width:760px;font-size:13.5px;border-collapse:separate;border-spacing:2px}
@@ -142,14 +124,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
 }
 @media (max-width:640px){
   .slope-list{columns:1}
-  .board{min-width:0;font-size:13.5px}
-  .board .rk,.board th.rk{display:none}
-  .board th,.board td{padding:7px 6px}
-  .board td.n{min-width:54px}
-  .board td.nm,.board th.srt:not(.n),.heat-t td.nm,.heat-t th:first-child{position:sticky;left:0;z-index:2;background:var(--paper-2)}
-  .board td.nm{max-width:132px;white-space:normal;font-size:12.5px;line-height:1.25;padding-left:20px;text-indent:-18px}
-  .board td.nm .fam{margin-right:6px;text-indent:0}
-  .board tbody tr:hover td.nm{background:var(--paper-3)}
+  .heat-t td.nm,.heat-t th:first-child{position:sticky;left:0;z-index:2;background:var(--paper-2)}
   .heat-t td.nm{max-width:128px;white-space:normal;font-size:12px;line-height:1.25;padding:3px 6px 3px 20px;text-indent:-18px}
   .heat-t td.nm .fam{margin-right:6px;text-indent:0}
   .tbl-scroll{position:relative}

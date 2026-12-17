@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="stylesheet" href="assets/css/charts.css">
+<link rel="stylesheet" href="assets/css/leaderboard.css">
 </head>
 <body>
 
@@ -24,6 +25,7 @@
     <a href="#terrain">Dataset</a>
     <a href="#questions">Questions</a>
     <a href="#try">Try it</a>
+    <a href="#leaderboard">Leaderboard</a>
     <a href="#results">Results</a>
     <a href="#build">Pipeline</a>
     <a href="#end">Cite</a>
@@ -102,6 +104,7 @@
 
       <div class="hero-links">
         <a class="btn solid" href="#findings">Walk the trail<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+        <a class="btn lb-jump" href="#leaderboard">Leaderboard</a>
         <span class="btn off" title="Coming soon">Paper<small>coming soon</small></span>
         <span class="btn off" title="Coming soon">Data<small>coming soon</small></span>
         <span class="btn off" title="Coming soon">Code<small>coming soon</small></span>
@@ -176,7 +179,7 @@
       <div class="f-text">
         <h3>The same local accuracy can hide very different transfer.</h3>
         <p>Qwen3.5-27B and Gemma-4-31B, both with reasoning on, are nearly identical on single-video questions (68.6% and 68.4%). On multi-video questions they are 15.4 points apart (40.8% and 56.2%).</p>
-        <a class="f-src" href="#r-board">Tables 2 and 3 <span>see the leaderboards</span></a>
+        <a class="f-src" href="#leaderboard">Tables 2 and 3 <span>see the leaderboard</span></a>
       </div>
       <div class="f-vis" id="fv2"></div>
     </li>
@@ -372,10 +375,44 @@
   </div>
 </section>
 
-<!-- ============================ WP 05 · RESULTS ============================ -->
-<section class="wp" id="results" data-wp="05" data-name="Results">
+<!-- ============================ WP 05 · LEADERBOARD ============================ -->
+<section class="wp" id="leaderboard" data-wp="05" data-name="Leaderboard">
   <header class="wp-head">
     <p class="wp-tag">Waypoint 05</p>
+    <h2>Leaderboard</h2>
+    <p class="wp-lede">Exact-set accuracy: an answer counts only if the selected options equal the reference set. Choose a split, then rank by any column.</p>
+  </header>
+
+  <div class="sheet">
+    <div class="lb-ctrl">
+      <div class="seg" id="lbSplit" role="group" aria-label="Split">
+        <button type="button" data-split="multi" class="on" aria-pressed="true">Multi-video<small>1,487</small></button>
+        <button type="button" data-split="single" aria-pressed="false">Single-video<small>567</small></button>
+      </div>
+      <label class="lb-by">Rank by <select id="lbBy"></select></label>
+      <div class="seg" id="lbMode" role="group" aria-label="Reasoning mode">
+        <button type="button" data-mode="all" class="on" aria-pressed="true">All</button>
+        <button type="button" data-mode="T" aria-pressed="false">Thinking</button>
+        <button type="button" data-mode="D" aria-pressed="false">Direct</button>
+        <button type="button" data-mode="API" aria-pressed="false">API</button>
+      </div>
+    </div>
+    <p class="lb-count" id="lbCount" aria-live="polite"></p>
+    <table class="lb" id="lb"></table>
+    <div class="lb-notes">
+      <p>&dagger; Supplementary API runs at temperature 1. The original leaderboard uses temperature 0, so these rows are placed by score but not ranked. Underlined scores are the best among the ranked configurations in that column.</p>
+      <p>Thinking: reasoning on. Direct: reasoning off. Equal scores share a rank.</p>
+      <p>Candidate questions were generated and partly verified with Gemini models; see the <a href="#end">limitations</a>.</p>
+      <p id="lbMulti">Gemini also took part in adjudicating 322 multi-video questions. On the 445 multi-video questions whose reference answers human reviewers confirmed, the ranking of the 31 original configurations is nearly unchanged (Spearman &rho; = 0.99; App. C.6, Table 11).</p>
+    </div>
+    <p class="src" id="lbSrc">Table 3</p>
+  </div>
+</section>
+
+<!-- ============================ WP 06 · RESULTS ============================ -->
+<section class="wp" id="results" data-wp="06" data-name="Results">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 06</p>
     <h2>Results</h2>
     <p class="wp-lede">Accuracy is exact-set unless noted: the selected set must equal the reference set. Invalid, truncated or missing outputs count as incorrect.</p>
   </header>
@@ -396,23 +433,6 @@
       </div>
     </div>
     <p class="src">Table 9. Thinking: reasoning on. Direct: reasoning off.</p>
-  </div>
-
-  <div class="sheet chart-sheet" id="r-board">
-    <div class="chart-head">
-      <div>
-        <h3>Leaderboards</h3>
-        <p class="sub">34 completed configurations per split. Click a column to sort.</p>
-      </div>
-      <div class="seg" id="boardTabs" role="group" aria-label="Split">
-        <button type="button" data-split="single" class="on">Single-video</button>
-        <button type="button" data-split="multi">Multi-video</button>
-      </div>
-    </div>
-    <p class="scroll-hint">Swipe the table sideways for more columns</p>
-    <div class="tbl-scroll"><table class="board" id="board"></table></div>
-    <div class="board-notes" id="boardNotes"></div>
-    <p class="src">Tables 2 and 3</p>
   </div>
 
   <div class="sheet chart-sheet" id="r-heat">
@@ -469,10 +489,10 @@
   </div>
 </section>
 
-<!-- ============================ WP 06 · BUILD ============================ -->
-<section class="wp" id="build" data-wp="06" data-name="Pipeline">
+<!-- ============================ WP 07 · BUILD ============================ -->
+<section class="wp" id="build" data-wp="07" data-name="Pipeline">
   <header class="wp-head">
-    <p class="wp-tag">Waypoint 06</p>
+    <p class="wp-tag">Waypoint 07</p>
     <h2>How the trail was built</h2>
     <p class="wp-lede">Two candidate-generation paths, one per split. Automated gates come first, then human review, then adjudication that keeps, repairs or removes each question.</p>
   </header>
@@ -504,10 +524,10 @@
   </div>
 </section>
 
-<!-- ============================ WP 07 · END ============================ -->
-<section class="wp" id="end" data-wp="07" data-name="Cite">
+<!-- ============================ WP 08 · END ============================ -->
+<section class="wp" id="end" data-wp="08" data-name="Cite">
   <header class="wp-head">
-    <p class="wp-tag">Waypoint 07</p>
+    <p class="wp-tag">Waypoint 08</p>
     <h2>Trail's end</h2>
     <p class="wp-lede">What the benchmark does not cover, what it is for, and how to cite it.</p>
   </header>
@@ -560,6 +580,7 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/hero.js"></script>
 <script src="assets/js/charts.js"></script>
+<script src="assets/js/leaderboard.js"></script>
 <script src="assets/js/explain.js"></script>
 <script src="assets/js/cases.js"></script>
 </body>
