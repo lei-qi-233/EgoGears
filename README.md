@@ -13,6 +13,9 @@ For the **final released dataset, evaluation results, and statistical informatio
 ### 🚀 Quick Links
 
 <p align="center">
+	<a href="https://lei-qi-233.github.io/EgoGears/">
+  		<img src="https://img.shields.io/badge/🌐%20Project-Website-blue" alt="Project Website"/>
+	</a>
 	<a href="https://arxiv.org/abs/2609.37938v1">
 		<img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv" alt="arXiv Paper"/>
 	</a>
