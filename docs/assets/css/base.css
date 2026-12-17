@@ -1,0 +1,163 @@
+/* EgoGears — base: tokens, type, top bar, trail spine, section scaffolding */
+
+@font-face{font-family:"Space Grotesk";src:url(../fonts/spacegrotesk-var.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --paper:#f7f8fa; --paper-2:#edf1f7; --paper-3:#dbe3ef;
+  --ink:#171719; --ink-2:#3a4354; --muted:#5a6579;
+  --line:#d4dce8; --line-2:#a7b9d4; --contour:#e1e8f1; --contour-2:#c9d5e6;
+  --route:#ec4e14; --route-soft:#ec4e1422;
+  --single:#1c6c88; --multi:#ec4e14;
+  --good:#2b7a4b; --bad:#bf351d;
+  --sun:#d99a00; --moon:#2b4577;
+  --shade:0 14px 34px rgba(51,71,103,.16);
+  --glow:radial-gradient(ellipse 62% 60% at 46% 46%,#fff 24%,#fafbfd 44%,#edf2f8 73%,#dce4ef 100%);
+  --gutter:104px;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* model families */
+  --fam-gemini:#3e7bd6; --fam-gpt:#1f9a7a; --fam-qwen35:#7a5bd0; --fam-qwen3vl:#2aa0b8; --fam-qwen25vl:#5b9a3c;
+  --fam-gemma:#d9772b; --fam-internvl:#8a8f2a; --fam-glm:#b0509c; --fam-kimi:#d0486a;
+}
+[data-theme="night"]{
+  --paper:#0a1422; --paper-2:#0f1c2f; --paper-3:#17273f;
+  --ink:#e9eef6; --ink-2:#c2cee0; --muted:#8b9db8;
+  --line:#182c49; --line-2:#2a4670; --contour:#182c49; --contour-2:#2a4670;
+  --route:#ffae42; --route-soft:#ffae4226;
+  --single:#6cc7e6; --multi:#ffae42;
+  --good:#6fd09a; --bad:#ff806c;
+  --sun:#ffd166; --moon:#9db8ff;
+  --shade:0 14px 34px rgba(0,0,0,.5);
+  --glow:none;
+  --fam-gemini:#7fb0ff; --fam-gpt:#5fd3b3; --fam-qwen35:#b39cff; --fam-qwen3vl:#6fd3e8; --fam-qwen25vl:#9ad27a;
+  --fam-gemma:#ffab66; --fam-internvl:#cfd36a; --fam-glm:#e591d2; --fam-kimi:#ff8ba6;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden;
+  transition:background-color .7s ease,color .7s ease}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,pre{margin:0}
+ol,ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+strong,b{font-weight:600}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px}
+.mono{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--muted)}
+
+/* first screen: white centre, blue-grey edges, fading into the page */
+body:before{content:"";position:absolute;z-index:-2;top:0;left:0;right:0;height:max(100vh,800px);background:var(--glow);pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+
+/* fixed contour background */
+.bg-contours{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bg-contours path{fill:none;stroke:var(--contour);stroke-width:1.1;transition:stroke .7s ease}
+.bg-contours path.idx{stroke:var(--contour-2);stroke-width:1.5;opacity:.75}
+
+/* top bar */
+.topbar{position:fixed;z-index:50;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:24px;padding:0 28px;
+  background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px dashed var(--line-2);transition:background-color .7s ease,transform .3s ease}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.brand .b1{fill:var(--route)} .brand .b2{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2 4.4}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:3px;transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);background:var(--paper-3)}
+.theme-switch{position:relative;display:flex;align-items:center;justify-content:space-between;width:66px;height:32px;padding:0 7px;border-radius:999px;
+  border:1.5px solid var(--ink);background:transparent;flex:none}
+.theme-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;transition:color .3s}
+.theme-switch .knob{position:absolute;top:2.5px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.5,1.6,.4,1)}
+.theme-switch .i-sun{color:var(--paper)} .theme-switch .i-moon{color:var(--ink)}
+[data-theme="night"] .theme-switch .knob{transform:translateX(33px)}
+[data-theme="night"] .theme-switch .i-sun{color:var(--ink)} [data-theme="night"] .theme-switch .i-moon{color:var(--paper)}
+
+/* trail spine */
+.trail{position:absolute;left:0;top:0;width:var(--gutter);z-index:5;pointer-events:none;overflow:visible}
+.trail .t-base{fill:none;stroke:var(--line-2);stroke-width:3;stroke-linecap:round;stroke-dasharray:1.5 9}
+.trail .t-walk{fill:none;stroke:var(--route);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1.5 9}
+.trail .t-dot{fill:var(--paper);stroke:var(--route);stroke-width:3.5}
+.trail .t-halo{fill:var(--route);opacity:.18}
+.trail-marks{position:absolute;left:0;top:0;width:var(--gutter);z-index:6;margin:0}
+.trail-marks li{position:absolute;transform:translate(-50%,-50%);}
+.trail-marks a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line-2);
+  font:600 11.5px/1 var(--mono);color:var(--muted);text-decoration:none;transition:all .35s ease}
+.trail-marks li.passed a{border-color:var(--route);color:var(--route)}
+.trail-marks li.here a{background:var(--route);border-color:var(--route);color:var(--paper);transform:scale(1.12)}
+
+/* sections */
+main{position:relative}
+.wp{position:relative;max-width:1240px;margin:0 auto;padding:118px 40px 40px calc(var(--gutter) + 24px)}
+.wp-head{max-width:820px;margin-bottom:44px}
+.wp-tag{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--route);display:flex;align-items:center;gap:12px}
+.wp-tag:after{content:"";height:0;width:64px;border-top:2px dotted var(--route)}
+.wp-head h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.028em;font-weight:700;margin:18px 0 18px}
+.wp-lede{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink-2);max-width:740px}
+
+/* map-sheet panel */
+.sheet{position:relative;background:color-mix(in srgb,var(--paper-2) 93%,transparent);border:1px solid var(--line-2);border-radius:3px;padding:30px 32px;margin-top:22px;
+  transition:background-color .7s ease,border-color .7s ease}
+.sheet:before,.sheet:after{content:"";position:absolute;width:11px;height:11px;border:1.5px solid var(--ink);opacity:.55;pointer-events:none}
+.sheet:before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.sheet:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.sheet h3{font-size:24px;line-height:1.18;letter-spacing:-.015em;font-weight:600}
+.sheet .sub{color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:7px;max-width:720px}
+.src{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.fine{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two>.sheet,.three>.sheet{min-width:0}
+
+/* buttons, segmented controls */
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);text-decoration:none;padding:12px 17px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;white-space:nowrap}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--route);border-color:var(--route)}
+.btn.off{border-style:dashed;border-color:var(--line-2);color:var(--muted);cursor:default}
+.btn.off small{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.btn.small{padding:8px 13px;font-size:13px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:2px;gap:2px}
+.seg.wrap{flex-wrap:wrap;border-radius:18px}
+.seg button{border:0;background:transparent;font:600 13px/1 var(--sans);padding:8px 13px;border-radius:999px;color:var(--ink-2);transition:background-color .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+
+/* tooltip */
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--paper);font:500 12.5px/1.45 var(--sans);padding:8px 11px;border-radius:3px;max-width:280px;
+  opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600} .tip i{font-style:normal;opacity:.7}
+
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;padding:22px 0 50px;border-top:1px dashed var(--line-2);font-size:14px;color:var(--muted)}
+
+@media (max-width:1100px){
+  :root{--gutter:60px}
+  .wp{padding:104px 26px 30px calc(var(--gutter) + 12px)}
+  .nav a{padding:9px 7px;font-size:11px}
+  .trail-marks a{width:32px;height:32px;font-size:10.5px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .topbar{justify-content:space-between;padding:0 18px}
+  .two,.three{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--gutter:34px}
+  body{font-size:16px}
+  .wp{padding:92px 16px 24px calc(var(--gutter) + 6px)}
+  .sheet{padding:22px 18px}
+  .sheet h3{font-size:21px}
+  .trail-marks a{width:24px;height:24px;font-size:9px;border-width:1.2px}
+  .wp-head{margin-bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgoGears — Does Local Video Understanding Transfer Across Encounters?</title>
+<meta name="description" content="EgoGears: a single- and multi-video benchmark built from repeated egocentric recordings of outdoor routes.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/charts.css">
+</head>
+<body>
+
+<svg class="bg-contours" id="bgContours" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"></svg>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#trailhead" aria-label="EgoGears, back to top">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path class="b1" d="M3 22 L10 9 L15 16 L19 11 L25 22 Z"/><path class="b2" d="M3 25 H25"/></svg>
+    <span>EgoGears</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#findings">Findings</a>
+    <a href="#terrain">Dataset</a>
+    <a href="#questions">Questions</a>
+    <a href="#try">Try it</a>
+    <a href="#results">Results</a>
+    <a href="#build">Pipeline</a>
+    <a href="#end">Cite</a>
+  </nav>
+  <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch between day and night" aria-pressed="false">
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M5.2 18.8l2.1-2.1M16.7 7.3l2.1-2.1"/></svg>
+    <span class="knob"></span>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+  </button>
+</header>
+
+<svg class="trail" id="trail" aria-hidden="true"></svg>
+<ol class="trail-marks" id="trailMarks" aria-hidden="true"></ol>
+
+<main>
+
+<!-- ============================ WP 00 · TRAILHEAD ============================ -->
+<section class="hero" id="trailhead" data-wp="00" data-name="Trailhead">
+  <svg class="hero-map" id="heroMap" viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g class="grid-ticks" id="heroTicks"></g>
+    <path id="heroRoute" class="route-base" d="M 880 778 C 900 716, 800 664, 862 596 S 1010 552, 1044 452 S 950 320, 1070 266 S 1270 240, 1318 122"/>
+    <path id="heroWalked" class="route-walked" d="M 880 778 C 900 716, 800 664, 862 596 S 1010 552, 1044 452 S 950 320, 1070 266 S 1270 240, 1318 122"/>
+    <g id="heroStart" class="map-flag"><circle r="7"/><text x="-14" y="5" text-anchor="end">TRAILHEAD</text></g>
+    <g id="heroTurn" class="map-flag"><circle r="7"/><text x="-14" y="-10" text-anchor="end">TURNAROUND</text></g>
+    <g id="heroJunction" class="junction">
+      <circle class="pulse" r="12"/><circle class="core" r="8"/>
+      <g class="enc" transform="translate(24,-30)">
+        <text class="enc-h" y="-8">SAME JUNCTION</text>
+        <g data-enc="out-day"><rect width="112" height="19" rx="2"/><text x="8" y="14">OUT · DAY</text></g>
+        <g data-enc="back-day" transform="translate(0,23)"><rect width="112" height="19" rx="2"/><text x="8" y="14">BACK · DAY</text></g>
+        <g data-enc="out-night" transform="translate(0,46)"><rect width="112" height="19" rx="2"/><text x="8" y="14">OUT · NIGHT</text></g>
+        <g data-enc="back-night" transform="translate(0,69)"><rect width="112" height="19" rx="2"/><text x="8" y="14">BACK · NIGHT</text></g>
+      </g>
+    </g>
+    <g id="heroDot" class="walker"><circle class="halo" r="16"/><circle class="body" r="8"/></g>
+    <g class="compass" transform="translate(1380,318)">
+      <circle r="30"/><path class="n" d="M0 -24 L6 0 L0 5 L-6 0 Z"/><path class="s" d="M0 24 L6 0 L0 -5 L-6 0 Z"/><text y="-36" text-anchor="middle">N</text>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">EgoGears <i>/</i> a single- and multi-video benchmark of repeated outdoor routes</p>
+      <h1>Same place,<br><span>four encounters.</span></h1>
+      <p class="lede">Answering questions about one walk is one test. Connecting that walk to the same route walked back, faster, or after dark is another. Among the 20 configurations evaluated comparably on both splits, <strong>every one scores lower on multi-video questions</strong>, by 22.5 points on average.</p>
+
+      <dl class="hero-stats">
+        <div><dt data-count="recordings">126</dt><dd>recordings</dd></div>
+        <div><dt data-count="routes">39</dt><dd>outdoor routes</dd></div>
+        <div><dt data-count="hours">22.6</dt><dd>hours of video</dd></div>
+        <div><dt data-count="q_total">2,054</dt><dd>questions</dd></div>
+      </dl>
+
+      <div class="conditions" id="conditions">
+        <div class="cond-head">
+          <span class="mono">Trail conditions</span>
+          <span class="mono dim">Fig. 3 · the 9 fully crossed routes</span>
+        </div>
+        <div class="cond-ctrl">
+          <div class="seg" role="group" aria-label="Lighting">
+            <button type="button" data-light="day" class="on">Day</button>
+            <button type="button" data-light="night">Night</button>
+          </div>
+          <div class="seg" role="group" aria-label="Movement speed">
+            <button type="button" data-speed="slow" class="on">Slow walk</button>
+            <button type="button" data-speed="fast">Fast walk</button>
+            <button type="button" data-speed="run">Running</button>
+          </div>
+        </div>
+        <div class="cond-bars">
+          <div class="cond-row"><span>Single-video</span><div class="bar"><i id="condS"></i></div><b id="condSv">52.6%</b></div>
+          <div class="cond-row"><span>Multi-video</span><div class="bar"><i id="condM" class="m"></i></div><b id="condMv">27.1%</b></div>
+        </div>
+        <p class="cond-note">Mean exact-set accuracy over 29 single-video and 31 multi-video configurations.</p>
+      </div>
+
+      <div class="hero-links">
+        <a class="btn solid" href="#findings">Walk the trail<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+        <span class="btn off" title="Coming soon">Paper<small>coming soon</small></span>
+        <span class="btn off" title="Coming soon">Data<small>coming soon</small></span>
+        <span class="btn off" title="Coming soon">Code<small>coming soon</small></span>
+      </div>
+    </div>
+
+    <div class="polaroids" id="polaroids">
+      <figure class="pol p1"><img id="pol1" src="assets/img/frames/c04b_2.jpg" alt="Egocentric frame from clip B" width="960" height="540"><figcaption id="pol1c">CLIP_B · 0:40</figcaption></figure>
+      <figure class="pol p2"><img id="pol2" src="assets/img/frames/c04b_4.jpg" alt="Egocentric frame from clip D" width="960" height="540"><figcaption id="pol2c">CLIP_D · 0:10 · opposite direction</figcaption></figure>
+      <p class="pol-src" id="polSrc">Frames from Fig. 4(b)</p>
+    </div>
+  </div>
+
+  <p class="hero-foot"><span>Route shape is illustrative. The paper publishes no route geometry.</span><span>Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark · ICLR 2027</span></p>
+</section>
+
+<!-- ============================ AUTHORS ============================ -->
+<section class="byline" id="authors" aria-label="Authors and institutions">
+  <div class="byline-in">
+    <p class="eyebrow">ICLR 2027</p>
+    <h2>Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark</h2>
+    <ul class="by-authors">
+      <li>Yuedong Tan<sup>1, 4, ∗</sup></li>
+      <li>Lei Qi<sup>2, ∗</sup></li>
+      <li>Yu Liu<sup>5</sup></li>
+      <li>Di Wen<sup>3</sup></li>
+      <li>Ruiping Liu<sup>3</sup></li>
+      <li>Xiaoye Wang<sup>1</sup></li>
+      <li>Yufan Chen<sup>3</sup></li>
+      <li>Junwei Zheng<sup>3</sup></li>
+      <li>Chengzhi Wu<sup>3</sup></li>
+      <li>Chen Zhang<sup>3</sup></li>
+      <li>Zhihang Chen<sup>3</sup></li>
+      <li>Haiwen Sun<sup>3</sup></li>
+      <li>Zongwei Wu<sup>4</sup></li>
+      <li>Radu Timofte<sup>4</sup></li>
+      <li>Danda Pani Paudel<sup>1</sup></li>
+      <li>Kunyu Peng<sup>3, †</sup></li>
+    </ul>
+    <p class="by-note"><span>∗ Equal contribution</span><span>† Corresponding author</span></p>
+    <ul class="by-inst">
+      <li><a href="https://insait.ai/" target="_blank" rel="noopener"><span class="logo"><img src="assets/img/logos/insait.png" alt=""></span><span class="nm"><sup>1</sup>INSAIT, Sofia University “St. Kliment Ohridski”</span></a></li>
+      <li><a href="https://www.tum.de/en/" target="_blank" rel="noopener"><span class="logo"><img src="assets/img/logos/tum.svg" alt=""></span><span class="nm"><sup>2</sup>Technical University of Munich</span></a></li>
+      <li><a href="https://www.kit.edu/english/" target="_blank" rel="noopener"><span class="logo"><img src="assets/img/logos/kit.svg" alt=""></span><span class="nm"><sup>3</sup>Karlsruhe Institute of Technology</span></a></li>
+      <li><a href="https://www.uni-wuerzburg.de/en/" target="_blank" rel="noopener"><span class="logo"><img src="assets/img/logos/uniwue.svg" alt=""></span><span class="nm"><sup>4</sup>University of Würzburg</span></a></li>
+      <li><a href="http://www.iie.ac.cn/" target="_blank" rel="noopener"><span class="logo"><img src="assets/img/logos/iie.png" alt=""></span><span class="nm"><sup>5</sup>Institute of Information Engineering</span></a></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================ WP 01 · FINDINGS ============================ -->
+<section class="wp" id="findings" data-wp="01" data-name="Findings">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 01</p>
+    <h2>What the trail showed</h2>
+    <p class="wp-lede">Six results from the paper. Each one names the table or figure it comes from.</p>
+  </header>
+
+  <ol class="findings">
+    <li class="finding">
+      <div class="f-no">1</div>
+      <div class="f-text">
+        <h3>Every comparable configuration loses ground on multi-video questions.</h3>
+        <p>All 20 configurations evaluated in comparable modes on both splits score lower on multi-video questions: 48.7% on single-video, 26.2% on multi-video, on average. Answer format and scoring account for part of the gap: it is 14.6 points on single-choice questions, 20.4 on multi-select questions and 13.3 under partial credit. It stays positive for every configuration in all four comparisons.</p>
+        <a class="f-src" href="#r-slope">Table 9 <span>see the chart</span></a>
+      </div>
+      <div class="f-vis" id="fv1"></div>
+    </li>
+    <li class="finding">
+      <div class="f-no">2</div>
+      <div class="f-text">
+        <h3>The same local accuracy can hide very different transfer.</h3>
+        <p>Qwen3.5-27B and Gemma-4-31B, both with reasoning on, are nearly identical on single-video questions (68.6% and 68.4%). On multi-video questions they are 15.4 points apart (40.8% and 56.2%).</p>
+        <a class="f-src" href="#r-board">Tables 2 and 3 <span>see the leaderboards</span></a>
+      </div>
+      <div class="f-vis" id="fv2"></div>
+    </li>
+    <li class="finding">
+      <div class="f-no">3</div>
+      <div class="f-text">
+        <h3>Recording identity alone does not decide difficulty.</h3>
+        <p>Multi-caption questions take all their clips from one recording, yet 19 of the 31 original configurations score higher on explicit cross-video questions. Which input structure is harder depends on the model. The paper locates the bottleneck in binding evidence to the right observation and in tracking ordered route state.</p>
+        <a class="f-src" href="#r-units">Table 3 <span>see the chart</span></a>
+      </div>
+      <div class="f-vis" id="fv3"></div>
+    </li>
+    <li class="finding">
+      <div class="f-no">4</div>
+      <div class="f-text">
+        <h3>Ordered route understanding is weak, even inside one recording.</h3>
+        <p>Turns and route shape are the weakest capability group for both Gemini-3.8-Flash (64.0%) and Gemma-4-31B with reasoning (36.8%). On multi-step turns over whole-video evidence, Gemini-3.8-Flash gets 33.3% (n = 87). On single-video questions, the strongest open-model trajectory score is 53.1%, from Qwen3.5-27B with reasoning; the same configuration reaches 75.4% on ego-relative spatial relations.</p>
+        <a class="f-src" href="#r-heat">Tables 2 and 10 <span>see the heatmap</span></a>
+      </div>
+      <div class="f-vis" id="fv4"></div>
+    </li>
+    <li class="finding">
+      <div class="f-no">5</div>
+      <div class="f-text">
+        <h3>Reasoning appears to help check a relation more than retrace a route.</h3>
+        <p>Across the eight matched single-video comparisons, turning reasoning on improves every configuration, by a median of 7.8 points. The median gain is 14.0 points on ego-relative spatial relations and 3.7 points on trajectory questions. These comparisons also reflect the longer outputs of reasoning runs.</p>
+        <a class="f-src" href="#r-reason">Table 2 <span>see the chart</span></a>
+      </div>
+      <div class="f-vis" id="fv5"></div>
+    </li>
+    <li class="finding">
+      <div class="f-no">6</div>
+      <div class="f-text">
+        <h3>Darkness hurts seeing more than connecting. Running is the hardest pace.</h3>
+        <p>On the 9 fully crossed routes, night changes single-video accuracy by −8.0 points, with 28 of 29 models worse, but multi-video accuracy by only −0.3 points. Multi-video accuracy is already low, so part of the smaller effect may be a floor. Running lowers single-video accuracy by 8.1 points relative to fast walking.</p>
+        <a class="f-src" href="#r-cond">Fig. 3, §4 <span>see the chart</span></a>
+      </div>
+      <div class="f-vis" id="fv6"></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================ WP 02 · TERRAIN ============================ -->
+<section class="wp" id="terrain" data-wp="02" data-name="Dataset">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 02</p>
+    <h2>The terrain</h2>
+    <p class="wp-lede">People walked, fast-walked and ran outdoor routes with a chest-mounted phone, by day and by night, often out and back: 126 recordings over 39 routes. Most routes are recorded more than once, so a question can be about two encounters with one place.</p>
+  </header>
+
+  <div class="sheet cover">
+    <div class="cover-vis" id="coverVis"></div>
+    <div class="cover-text">
+      <h3>How much of the map is covered twice</h3>
+      <p>Coverage narrows as the conditions get stricter. Only 9 routes have one recording under each of the six speed × lighting conditions. The speed and lighting analysis uses those 9, and the paper asks for it to be read as descriptive.</p>
+      <ol class="cover-list" id="coverList"></ol>
+      <p class="src">Fig. 2(a), §3.3, App. A</p>
+    </div>
+  </div>
+
+  <div class="rec-split">
+    <div class="rec-block">
+      <h4>126 recordings by light</h4>
+      <div class="stack" id="stackLight"></div>
+    </div>
+    <div class="rec-block">
+      <h4>126 recordings by pace</h4>
+      <div class="stack" id="stackSpeed"></div>
+    </div>
+    <div class="rec-block narrow">
+      <h4>Out and back</h4>
+      <p class="bigfact"><b>54</b> recordings follow out-and-back trajectories, so landmarks reappear in reverse order.</p>
+      <p class="src">§3.3</p>
+    </div>
+  </div>
+
+  <div class="splits">
+    <article class="sheet split s">
+      <p class="split-tag"><i class="dot s"></i>EgoGears-Single</p>
+      <h3><b>567</b> questions, one clip each</h3>
+      <p>Measures the local visual, spatial and motion evidence a model can recover from one continuous clip: 540 clips are 60 seconds long and 27 are shorter tail clips.</p>
+      <div class="split-vis" id="singleTypes"></div>
+      <ul class="kv">
+        <li><span>Options per question</span><b>4–8</b></li>
+        <li><span>Single-answer / multiple-answer</span><b>57.32% / 42.68%</b></li>
+        <li><span>Semantic categories</span><b>9</b></li>
+      </ul>
+      <p class="src">§3.3, Fig. 2(b)</p>
+    </article>
+    <article class="sheet split m">
+      <p class="split-tag"><i class="dot m"></i>EgoGears-Multi</p>
+      <h3><b>1,487</b> questions over 3,178 clips</h3>
+      <p>Tests whether evidence stays bound to the right observation and can be composed into consistent route relationships. 531 questions (35.71%) need correspondence across independent recordings.</p>
+      <div class="split-vis" id="multiClips"></div>
+      <ul class="kv">
+        <li><span>Options per question</span><b>6 or 8</b></li>
+        <li><span>Correct answers per question</span><b>1–7</b></li>
+        <li><span>Fine-grained question types</span><b>29</b></li>
+      </ul>
+      <p class="src">§3.3, Fig. 1, Fig. 2(c)–(d)</p>
+    </article>
+  </div>
+
+  <div class="sheet">
+    <h3>Multi-video question types</h3>
+    <p class="sub">The seven most frequent of the 29 fine-grained types, and the rest grouped.</p>
+    <div id="multiTypes" class="types-bar"></div>
+    <p class="src">Fig. 2(d)</p>
+  </div>
+
+  <div class="sheet">
+    <h3>Next to other egocentric and cross-video benchmarks</h3>
+    <p class="sub">S: single-video QA. M: joint reasoning over multiple videos or clips. NR: a reliable total duration was not established from the paper.</p>
+    <p class="scroll-hint">Swipe the table sideways for more columns</p>
+    <div class="tbl-scroll"><table class="cmp" id="cmpTable"></table></div>
+    <p class="src">Table 1</p>
+  </div>
+</section>
+
+<!-- ============================ WP 03 · QUESTIONS ============================ -->
+<section class="wp" id="questions" data-wp="03" data-name="Questions">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 03</p>
+    <h2>How to read a question</h2>
+    <p class="wp-lede">Every question is tied to evidence windows in the video. It names something to look at, a condition on when or where, and a relation to infer.</p>
+  </header>
+
+  <div class="sheet anatomy">
+    <p class="mono dim">Anatomy · question from Fig. 7(a)</p>
+    <p class="anat-q" id="anatQ">
+      <span data-part="cond" tabindex="0">After the turn,</span>
+      <span data-part="target" tabindex="0">which objects</span>
+      <span data-part="rel" tabindex="0">are on the right?</span>
+    </p>
+    <div class="anat-legend" id="anatLegend">
+      <div data-part="target"><b>Observation target</b><p>Specific entities such as buildings, vehicles or pedestrians.</p></div>
+      <div data-part="cond"><b>Observation condition</b><p>A time interval, a point before or after a turn, the outbound or the return leg.</p></div>
+      <div data-part="rel"><b>Inferred relation</b><p>Presence, relative direction, sequence, or correspondence across videos.</p></div>
+    </div>
+    <p class="src">§3.1</p>
+  </div>
+
+  <div class="two">
+    <div class="sheet distract">
+      <h3>Near-miss distractors</h3>
+      <p class="sub">Wrong options are built from things that really are in the video, with one relation changed. The pairs below are real options from the paper's figures; sorting them by type is our reading.</p>
+      <div class="seg wrap" id="distTabs" role="group" aria-label="Distractor type"></div>
+      <div class="dist-stage" id="distStage"></div>
+      <p class="src">§3.1, §3.2</p>
+    </div>
+    <div class="sheet scoring">
+      <h3>Exact-set scoring</h3>
+      <p class="sub">An answer counts only if it selects all of the correct options and nothing else.</p>
+      <div class="score-demo" id="scoreDemo"></div>
+      <p class="fine">Partial credit (Jaccard) is reported as a check. Among the original configurations it preserves the ranking on both splits.</p>
+      <p class="src">§3.3, App. B.6</p>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h3>Where the evidence lives</h3>
+    <p class="sub">Multi-video questions differ in how their clips are distributed over recordings. Clips from different recordings always stay separate inputs.</p>
+    <div class="units" id="unitTiles"></div>
+    <p class="src">§3.3, Table 6, App. B.9</p>
+  </div>
+
+  <div class="sheet">
+    <h3>Shortcut controls</h3>
+    <p class="sub">Checks that strengthen the link between a correct answer and the footage.</p>
+    <ol class="controls">
+      <li><b>Deterministic shuffling</b><span>Option positions and clip display order are randomized by a stable procedure, so neither encodes the answer.</span></li>
+      <li><b>Metadata anonymization</b><span>Clip labels and paths conceal filenames, participants, routes, movement and lighting.</span></li>
+      <li><b>Text-only screening</b><span>A text-only model answers each question three times without video. Two matches with the proposed answer flag the question for rewriting or removal. It is a heuristic screen for wording shortcuts.</span></li>
+      <li><b>Video-grounded verification</b><span>A video model labels each option as supported, ruled out or undecidable. For multi-clip questions it does not see the proposed answer.</span></li>
+      <li><b>Human review</b><span>Ten annotators reviewed the questions, about 2,100 hours in total. Repaired questions were rechecked and unresolved ones removed.</span></li>
+    </ol>
+    <p class="src">§3.2, §3.3, App. C.1, C.3–C.5</p>
+  </div>
+</section>
+
+<!-- ============================ WP 04 · TRY ============================ -->
+<section class="wp" id="try" data-wp="04" data-name="Try it">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 04</p>
+    <h2>Walk it yourself</h2>
+    <p class="wp-lede">Eleven questions from the paper's figures. Choose your answer, then see what the models did with reasoning off and on. You see a few frames; the models were given frames sampled across the clips.</p>
+  </header>
+
+  <div class="cases" id="cases">
+    <div class="case-picker" id="casePicker" role="tablist" aria-label="Cases"></div>
+    <div class="sheet case-stage" id="caseStage"></div>
+    <p class="fine">Option wording is abbreviated as printed in the paper's figures. A dash means the figure shows no reasoning-off entry for that model. Faces, licence plates and signs that name a place are blurred in the frames.</p>
+  </div>
+</section>
+
+<!-- ============================ WP 05 · RESULTS ============================ -->
+<section class="wp" id="results" data-wp="05" data-name="Results">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 05</p>
+    <h2>Results</h2>
+    <p class="wp-lede">Accuracy is exact-set unless noted: the selected set must equal the reference set. Invalid, truncated or missing outputs count as incorrect.</p>
+  </header>
+
+  <div class="sheet chart-sheet" id="r-slope">
+    <div class="chart-head">
+      <div>
+        <h3>Single to multi, configuration by configuration</h3>
+        <p class="sub">The 20 configurations evaluated in comparable modes on both splits. Both splits are drawn from the same recordings.</p>
+      </div>
+      <div class="seg wrap" id="slopeModes" role="group" aria-label="Comparison"></div>
+    </div>
+    <div class="slope-wrap">
+      <div id="slopeChart" class="slope-chart"></div>
+      <div class="slope-side">
+        <div class="slope-read" id="slopeRead"></div>
+        <ol class="slope-list" id="slopeList"></ol>
+      </div>
+    </div>
+    <p class="src">Table 9. Thinking: reasoning on. Direct: reasoning off.</p>
+  </div>
+
+  <div class="sheet chart-sheet" id="r-board">
+    <div class="chart-head">
+      <div>
+        <h3>Leaderboards</h3>
+        <p class="sub">34 completed configurations per split. Click a column to sort.</p>
+      </div>
+      <div class="seg" id="boardTabs" role="group" aria-label="Split">
+        <button type="button" data-split="single" class="on">Single-video</button>
+        <button type="button" data-split="multi">Multi-video</button>
+      </div>
+    </div>
+    <p class="scroll-hint">Swipe the table sideways for more columns</p>
+    <div class="tbl-scroll"><table class="board" id="board"></table></div>
+    <div class="board-notes" id="boardNotes"></div>
+    <p class="src">Tables 2 and 3</p>
+  </div>
+
+  <div class="sheet chart-sheet" id="r-heat">
+    <div class="chart-head">
+      <div>
+        <h3>Where multi-video questions break</h3>
+        <p class="sub">The 31 original multi-video configurations by capability group. Darker is higher. A small mark means the score is at or below uniform random selection.</p>
+      </div>
+    </div>
+    <p class="scroll-hint">Swipe the table sideways for more columns</p>
+    <div class="tbl-scroll"><div id="heat" class="heat"></div></div>
+    <p class="src">Table 10. Capability groups are not independent of input structure; the paper treats their intersections as diagnostic only.</p>
+  </div>
+
+  <div class="sheet chart-sheet" id="r-cond">
+    <div class="cg">
+      <div>
+        <h3>Speed and light</h3>
+        <p class="sub">The 9 fully crossed routes, where every comparison holds the route and the wearer fixed.</p>
+        <ul class="notes">
+          <li>Night vs day, single-video: −8.0 points, 95% CI [−13.9, −1.3].</li>
+          <li>Night vs day, multi-video: −0.3 points, 95% CI [−3.3, 2.5].</li>
+          <li>Running vs fast walking, single-video: −8.1 points, 95% CI [−15.3, −0.4].</li>
+          <li>Running vs slow walking, multi-video: −4.8 points, 95% CI [−8.4, −1.3].</li>
+        </ul>
+        <p class="src">Fig. 3, §4</p>
+      </div>
+      <div id="condChart" class="cond-chart"></div>
+    </div>
+  </div>
+
+  <div class="sheet chart-sheet" id="r-reason">
+    <div class="cg rev">
+      <div id="reasonChart" class="reason-chart"></div>
+      <div>
+        <h3>What reasoning buys</h3>
+        <p class="sub">The eight single-video configurations run with reasoning off and on. Each arrow goes from Direct to Thinking, on the accuracy axis.</p>
+        <p class="callout">Spatial questions gain in every pair. Trajectory questions gain less in the median, and in three pairs they lose.</p>
+        <p class="src">Computed from Table 2. Medians (7.8, 14.0, 3.7) as reported in §4.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet chart-sheet" id="r-units">
+    <div class="unit-grid">
+      <div>
+        <h3>One recording or several</h3>
+        <p class="sub">Each dot is one of the 31 original multi-video configurations. Above the diagonal, explicit cross-video questions are easier than multi-caption questions whose clips all come from one recording.</p>
+        <p class="callout"><b>19 of 31</b> sit above the diagonal. The two units differ in answer format, so the paper also compares chance-normalized accuracy; the ordering still depends on the model.</p>
+        <p class="src">Table 3, §4</p>
+      </div>
+      <div id="unitChart" class="unit-chart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WP 06 · BUILD ============================ -->
+<section class="wp" id="build" data-wp="06" data-name="Pipeline">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 06</p>
+    <h2>How the trail was built</h2>
+    <p class="wp-lede">Two candidate-generation paths, one per split. Automated gates come first, then human review, then adjudication that keeps, repairs or removes each question.</p>
+  </header>
+
+  <div class="sheet">
+    <div class="lanes" id="lanes"></div>
+    <p class="src">Fig. 1, App. C.2–C.5</p>
+  </div>
+
+  <div class="three">
+    <div class="sheet mini">
+      <p class="mono dim">Human review</p>
+      <div class="mini-stats"><div><b>10</b>annotators</div><div><b>2,100</b>hours, about</div></div>
+      <p class="mini-text">For multi-video questions the proposed answers were withheld, and reviewers matched places by stable structure such as road geometry and building shapes. Of the 567 single-video questions, 562 have complete human annotations and 5 were kept on video-based verification.</p>
+      <p class="src">§3.3, App. C.5</p>
+    </div>
+    <div class="sheet mini">
+      <p class="mono dim">Multi-video review outcome</p>
+      <div id="auditBar" class="audit"></div>
+      <p class="fine">Of 1,526 reviewed items: confirmed, passed repair, answer changed by adjudication, removed.</p>
+      <p class="src">App. C.5</p>
+    </div>
+    <div class="sheet mini">
+      <p class="mono dim">Single-video verification</p>
+      <div id="verifyBar" class="audit"></div>
+      <p class="fine">All 6,452 candidates were checked against the clip without captions. Only candidates labelled correct were sampled.</p>
+      <p class="src">App. C.4</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WP 07 · END ============================ -->
+<section class="wp" id="end" data-wp="07" data-name="Cite">
+  <header class="wp-head">
+    <p class="wp-tag">Waypoint 07</p>
+    <h2>Trail's end</h2>
+    <p class="wp-lede">What the benchmark does not cover, what it is for, and how to cite it.</p>
+  </header>
+
+  <div class="two">
+    <div class="sheet">
+      <h3>Limitations</h3>
+      <ul class="plain">
+        <li>All 126 recordings come from a small number of participants and locations in one country.</li>
+        <li>The speed and lighting design is fully crossed on only 9 of the 39 routes, and night recordings cover 16 routes. The condition analysis rests on a small controlled subset.</li>
+        <li>Candidate questions were generated and partly verified with Gemini models, and Gemini took part in adjudicating part of the multi-video set. Human review reduces but does not remove residual label noise and possible model-specific bias.</li>
+        <li>Long reasoning outputs can be truncated, so some failures reflect incomplete outputs.</li>
+        <li>Questions are closed-set multiple choice over offline clips. Open-ended answers and streaming interaction are not evaluated.</li>
+      </ul>
+      <p class="src">App. A</p>
+    </div>
+    <div class="sheet">
+      <h3>Intended use</h3>
+      <ul class="plain">
+        <li>Released clips are downscaled to 480p without audio. Anonymized identifiers conceal participants, routes and recording conditions.</li>
+        <li>Faces and licence plates will be blurred before release.</li>
+        <li>The benchmark is for research on video understanding. It is not for surveillance or re-identification.</li>
+        <li>A higher score does not show that a model is safe for real-time use on a route.</li>
+      </ul>
+      <p class="src">App. A</p>
+    </div>
+  </div>
+
+  <div class="sheet cite">
+    <div class="cite-head"><h3>Cite</h3><button type="button" class="btn small" id="copyBib">Copy BibTeX</button></div>
+    <pre id="bib">@inproceedings{tan2027egogears,
+  title     = {Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark},
+  author    = {Tan, Yuedong and Qi, Lei and Liu, Yu and Wen, Di and Liu, Ruiping and Wang, Xiaoye and Chen, Yufan and Zheng, Junwei and Wu, Chengzhi and Zhang, Chen and Chen, Zhihang and Sun, Haiwen and Wu, Zongwei and Timofte, Radu and Paudel, Danda Pani and Peng, Kunyu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+  </div>
+
+  <footer class="foot">
+    <p>Accepted at ICLR 2027. Every number on this page is taken or computed from the paper.</p>
+    <a href="#trailhead">Back to the trailhead</a>
+  </footer>
+</section>
+
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/explain.js"></script>
+<script src="assets/js/cases.js"></script>
+</body>
+</html>
