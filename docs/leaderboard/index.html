@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgoGears Leaderboard</title>
+<meta name="description" content="EgoGears leaderboard: exact-set accuracy of every evaluated configuration on the multi-video and single-video splits.">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/charts.css">
+<link rel="stylesheet" href="../assets/css/leaderboard.css">
+</head>
+<body>
+
+<svg class="bg-contours" id="bgContours" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"></svg>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../" aria-label="EgoGears project page">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path class="b1" d="M3 22 L10 9 L15 16 L19 11 L25 22 Z"/><path class="b2" d="M3 25 H25"/></svg>
+    <span>EgoGears</span>
+  </a>
+  <nav class="nav lb-nav" aria-label="Pages">
+    <a href="../">Project page</a>
+    <a class="on" href="./" aria-current="page">Leaderboard</a>
+  </nav>
+  <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch between day and night" aria-pressed="false">
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M5.2 18.8l2.1-2.1M16.7 7.3l2.1-2.1"/></svg>
+    <span class="knob"></span>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+  </button>
+</header>
+
+<main class="lb-page">
+  <header class="lb-head">
+    <p class="mono dim">ICLR 2027</p>
+    <h1>EgoGears Leaderboard</h1>
+    <p class="wp-lede">Exact-set accuracy: an answer counts only if the selected options equal the reference set. Choose a split, then rank by any column.</p>
+  </header>
+
+  <div class="sheet">
+    <div class="lb-ctrl">
+      <div class="seg" id="lbSplit" role="group" aria-label="Split">
+        <button type="button" data-split="multi" class="on" aria-pressed="true">Multi-video<small>1,487</small></button>
+        <button type="button" data-split="single" aria-pressed="false">Single-video<small>567</small></button>
+      </div>
+      <label class="lb-by">Rank by <select id="lbBy"></select></label>
+      <div class="seg" id="lbMode" role="group" aria-label="Reasoning mode">
+        <button type="button" data-mode="all" class="on" aria-pressed="true">All</button>
+        <button type="button" data-mode="T" aria-pressed="false">Thinking</button>
+        <button type="button" data-mode="D" aria-pressed="false">Direct</button>
+        <button type="button" data-mode="API" aria-pressed="false">API</button>
+      </div>
+    </div>
+    <p class="lb-count" id="lbCount" aria-live="polite"></p>
+    <table class="lb" id="lb"></table>
+    <div class="lb-notes">
+      <p>&dagger; Supplementary API runs at temperature 1. The original leaderboard uses temperature 0, so these rows are placed by score but not ranked. Underlined scores are the best among the ranked configurations in that column.</p>
+      <p>Thinking: reasoning on. Direct: reasoning off. Equal scores share a rank.</p>
+      <p>Candidate questions were generated and partly verified with Gemini models; see the <a href="../#end">limitations</a>.</p>
+      <p id="lbMulti">Gemini also took part in adjudicating 322 multi-video questions. On the 445 multi-video questions whose reference answers human reviewers confirmed, the ranking of the 31 original configurations is nearly unchanged (Spearman &rho; = 0.99; App. C.6, Table 11).</p>
+    </div>
+    <p class="src" id="lbSrc">Table 3</p>
+  </div>
+
+  <footer class="foot">
+    <p>Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark</p>
+    <p><a href="../">Project page</a> &nbsp; <a href="../#end">Cite</a></p>
+  </footer>
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/leaderboard.js"></script>
+</body>
+</html>

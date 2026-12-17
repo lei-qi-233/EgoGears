@@ -1,4 +1,9 @@
-/* EgoGears — leaderboard */
+/* EgoGears — leaderboard page */
+
+.lb-page{max-width:1240px;margin:0 auto;padding:104px 40px 0}
+.lb-head{max-width:820px;margin-bottom:30px}
+.lb-head h1{font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.028em;font-weight:700;margin:12px 0 14px}
+.lb-page .foot{margin-top:44px}
 
 .lb-ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .lb-ctrl .seg small{font:500 11px/1 var(--mono);opacity:.75;margin-left:5px}
@@ -36,16 +41,14 @@
 .lb-notes{margin-top:18px;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:820px}
 .lb-notes p+p{margin-top:6px}
 
-/* on narrow screens the nav is hidden, so the first screen carries the link */
-.btn.lb-jump{display:none}
-
 @media (max-width:1100px){
   .lb th,.lb td,.lb th button{padding-left:7px;padding-right:7px}
   .lb .br{width:24%}
   #lbMode{margin-left:0}
 }
 @media (max-width:860px){
-  .btn.lb-jump{display:inline-flex}
+  .lb-nav{display:flex}
+  .lb-page{padding:88px 24px 0}
   .lb-bar b{display:block}
   /* one column at a time: "Rank by" picks it */
   .lb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -59,6 +62,8 @@
   .lb td.br{width:auto;grid-column:2 / -1}
 }
 @media (max-width:640px){
+  .lb-page{padding:84px 14px 0}
+  .lb-nav a.on{display:none}
   .lb-by{width:100%}
   .lb-by select{flex:1;min-width:0}
 }

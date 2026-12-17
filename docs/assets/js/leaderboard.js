@@ -75,7 +75,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    segment($("#lbSplit"), b => { st.split = b.dataset.split; st.by = 0; menu(); });
+    // leaderboard/#single opens the single-video board
+    if (location.hash === "#single") {
+      st.split = "single";
+      $$("#lbSplit button").forEach(b => { const on = b.dataset.split === "single"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    }
+    segment($("#lbSplit"), b => {
+      st.split = b.dataset.split; st.by = 0; menu();
+      try { history.replaceState(null, "", st.split === "single" ? "#single" : location.pathname + location.search); } catch (e) { /* not allowed for some local files */ }
+    });
     segment($("#lbMode"), b => { st.mode = b.dataset.mode; });
     $("#lbBy").addEventListener("change", e => { st.by = +e.target.value; render(); });
     menu(); render();

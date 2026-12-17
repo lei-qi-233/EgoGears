@@ -30,6 +30,9 @@
 
 .hero-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .hero-links .btn{padding:11px 14px}
+/* the nav carries the leaderboard link; where it is hidden, the first screen does */
+.hero-links .lb-jump{display:none}
+@media (max-width:860px){.hero-links .lb-jump{display:inline-flex}}
 
 /* map furniture */
 .hero-map .route-base{fill:none;stroke:var(--route);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 12;opacity:.5;transition:stroke .7s}

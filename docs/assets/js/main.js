@@ -77,10 +77,11 @@
 
   /* ---------- trail spine ---------- */
   const trail = $("#trail"), marks = $("#trailMarks");
-  const sections = [$("#trailhead")].concat($$("main > .wp"));
+  const sections = trail ? [$("#trailhead")].concat($$("main > .wp")) : [];   // the leaderboard page has no trail
   let T = null;
 
   function buildTrail() {
+    if (!trail) return;
     const gut = parseFloat(getComputedStyle(root).getPropertyValue("--gutter")) || 100;
     const docH = Math.max(document.body.scrollHeight, root.scrollHeight);
     const hero = sections[0];
@@ -154,6 +155,7 @@
   /* ---------- copy BibTeX ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     const b = $("#copyBib");
+    if (!b) return;
     b.addEventListener("click", () => {
       const txt = $("#bib").textContent;
       const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy BibTeX", 1600); };
