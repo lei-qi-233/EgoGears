@@ -28,7 +28,8 @@
 .cond-row b{font:600 15px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
 .cond-note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 
-.hero-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* links sit right under the introduction, on the first screen at any window height */
+.hero-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .hero-links .btn{padding:11px 14px}
 .hero-links a.btn:not(.solid){background:color-mix(in srgb,var(--paper) 86%,transparent)}
 /* the nav carries the leaderboard link; where it is hidden, the first screen does */
@@ -60,8 +61,8 @@
 /* polaroids */
 .hero{--pol-w:min(40vw,500px)}
 .polaroids{position:absolute;right:0;bottom:30px;z-index:2;width:var(--pol-w);height:252px;pointer-events:none}
-/* the left column stops short of the photographs, so no value or link sits under them */
-@media (min-width:861px){.conditions,.hero-links{max-width:min(590px,calc(100vw - var(--gutter) - 64px - var(--pol-w) - 36px))}}
+/* the left column stops short of the photographs, so no value sits under them */
+@media (min-width:861px){.conditions{max-width:min(590px,calc(100vw - var(--gutter) - 64px - var(--pol-w) - 36px))}}
 .pol{position:absolute;background:#fff;padding:9px 9px 34px;box-shadow:var(--shade);width:54%;transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
 .pol img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .35s}
 .pol figcaption{position:absolute;left:11px;right:11px;bottom:9px;font:500 10px/1.3 var(--mono);letter-spacing:0;color:#465064;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
