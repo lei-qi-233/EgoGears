@@ -30,6 +30,7 @@
 
 .hero-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .hero-links .btn{padding:11px 14px}
+.hero-links a.btn:not(.solid){background:color-mix(in srgb,var(--paper) 86%,transparent)}
 /* the nav carries the leaderboard link; where it is hidden, the first screen does */
 .hero-links .lb-jump{display:none}
 @media (max-width:860px){.hero-links .lb-jump{display:inline-flex}}
@@ -57,7 +58,10 @@
 .grid-ticks line{stroke:var(--line-2);stroke-width:1}
 
 /* polaroids */
-.polaroids{position:absolute;right:0;bottom:30px;z-index:2;width:min(40vw,500px);height:252px;pointer-events:none}
+.hero{--pol-w:min(40vw,500px)}
+.polaroids{position:absolute;right:0;bottom:30px;z-index:2;width:var(--pol-w);height:252px;pointer-events:none}
+/* the left column stops short of the photographs, so no value or link sits under them */
+@media (min-width:861px){.conditions,.hero-links{max-width:min(590px,calc(100vw - var(--gutter) - 64px - var(--pol-w) - 36px))}}
 .pol{position:absolute;background:#fff;padding:9px 9px 34px;box-shadow:var(--shade);width:54%;transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
 .pol img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .35s}
 .pol figcaption{position:absolute;left:11px;right:11px;bottom:9px;font:500 10px/1.3 var(--mono);letter-spacing:0;color:#465064;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -71,7 +75,8 @@
   font:500 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 @media (max-width:1180px){
-  .polaroids{width:min(40vw,430px);height:220px}
+  .hero{--pol-w:min(40vw,430px)}
+  .polaroids{height:220px}
 }
 @media (max-width:860px){
   .hero{padding:78px 18px 0 calc(var(--gutter) + 8px);min-height:0}
@@ -105,12 +110,16 @@
 .by-inst a:hover .nm{color:var(--route)}
 .by-inst .logo{display:grid;place-items:center;height:104px;padding:16px 18px;background:#fff;border-radius:3px}
 .by-inst img{max-width:100%;width:auto;height:auto;max-height:64px}
+.by-inst img.word{max-height:42px}
+/* the Institute's mark is one long line: it gets the room of its tile */
+.by-inst .wide .logo{padding:16px 10px}
 .by-inst img[src*="svg"]{height:64px;object-fit:contain}
 .by-inst .nm{display:block;margin-top:10px;font-size:14px;line-height:1.4}
 .by-inst .nm sup{margin:0 4px 0 0}
-@media (max-width:1180px){.by-inst{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1180px){.by-inst{grid-template-columns:repeat(3,minmax(0,1fr))}.by-inst .wide{grid-column:span 2}}
 @media (max-width:860px){
   .byline{padding:40px 18px 44px calc(var(--gutter) + 8px)}
   .by-authors{font-size:16.5px;gap:3px 16px}
   .by-inst{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .by-inst .wide{grid-column:1 / -1}
 }

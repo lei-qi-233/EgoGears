@@ -14,6 +14,7 @@
   --good:#2b7a4b; --bad:#bf351d;
   --sun:#d99a00; --moon:#2b4577;
   --shade:0 14px 34px rgba(51,71,103,.16);
+  --arxiv:#b31b1b;
   --glow:radial-gradient(ellipse 62% 60% at 46% 46%,#fff 24%,#fafbfd 44%,#edf2f8 73%,#dce4ef 100%);
   --gutter:104px;
   --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -23,6 +24,7 @@
   --fam-gemma:#d9772b; --fam-internvl:#8a8f2a; --fam-glm:#b0509c; --fam-kimi:#d0486a;
 }
 [data-theme="night"]{
+  --arxiv:#ff7b6e;
   --paper:#0a1422; --paper-2:#0f1c2f; --paper-3:#17273f;
   --ink:#e9eef6; --ink-2:#c2cee0; --muted:#8b9db8;
   --line:#182c49; --line-2:#2a4670; --contour:#182c49; --contour-2:#2a4670;
@@ -124,6 +126,13 @@ main{position:relative}
 .btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btn.solid:hover{background:var(--route);border-color:var(--route)}
+a.btn:not(.solid):hover{border-color:var(--route);color:var(--route)}
+/* arXiv, Hugging Face and GitHub marks: drawn filled, in their own colours */
+.btn svg.brand{width:17px;height:17px;fill:currentColor;stroke:none;flex:none}
+.btn svg.brand.arxiv{fill:var(--arxiv)}
+.btn svg.brand.hf{width:19px;height:18px;fill:none}
+.btn.small svg.brand{width:15px;height:15px}
+.btn.small svg.brand.hf{width:17px;height:16px}
 .btn.off{border-style:dashed;border-color:var(--line-2);color:var(--muted);cursor:default}
 .btn.off small{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .btn.small{padding:8px 13px;font-size:13px}
