@@ -1,10 +1,32 @@
-# EgoGears
-
-**Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark**
-
-*Accepted at ICLR 2027.*
-
-**EgoGears** is a first-person outdoor video-understanding benchmark that evaluates whether models can transfer local video understanding across repeated encounters with the same physical environment. It covers slow walking, fast walking, and running under daytime and nighttime conditions, with questions designed to assess local understanding, evidence integration, and cross-recording correspondence.
+<div align="center">
+  <h1>EgoGears</h1>
+  <h3>Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark</h3>
+  <div>
+    <a href="https://insait.ai/yuedong-tan/">Yuedong Tan</a><sup>1,4,*</sup>&emsp;
+    <a href="https://scholar.google.com/citations?user=TR4XTmAAAAAJ">Lei Qi</a><sup>2,*</sup>&emsp;
+    Yu Liu<sup>5</sup>&emsp;
+    Di Wen<sup>3</sup>&emsp;
+    Ruiping Liu<sup>3</sup>&emsp;
+    Xiaoye Wang<sup>1</sup><br>
+    Yufan Chen<sup>3</sup>&emsp;
+    Junwei Zheng<sup>3</sup>&emsp;
+    Chengzhi Wu<sup>3</sup>&emsp;
+    Chen Zhang<sup>3</sup>&emsp;
+    Zhihang Chen<sup>3</sup>&emsp;
+    Haiwen Sun<sup>3</sup><br>
+    Zongwei Wu<sup>4</sup>&emsp;
+    Radu Timofte<sup>4</sup>&emsp;
+    Danda Pani Paudel<sup>1</sup>&emsp;
+    <a href="https://scholar.google.com/citations?user=pA9c0YsAAAAJ">Kunyu Peng</a><sup>3,&#8224;</sup>
+  </div>
+  <br>
+  <sub><sup>1</sup> INSAIT, Sofia University “St. Kliment Ohridski” &emsp; <sup>2</sup> Technical University of Munich &emsp; <sup>3</sup> Karlsruhe Institute of Technology</sub><br>
+  <sub><sup>4</sup> University of Würzburg &emsp; <sup>5</sup> Institute of Information Engineering, CAS</sub><br>
+  <br>
+  <sup>*</sup> Equal contribution &emsp; <sup>&#8224;</sup> Corresponding author
+  <br><br>
+  <strong>Accepted to <a href="https://openreview.net/forum?id=ZCbtbLdAP9">ICLR 2027</a></strong> 🎉
+</div>
 
 ---
 
@@ -25,6 +47,10 @@
 - **[2026-12-17]** 🎉 Our paper has been accepted to **ICLR 2027**!
 
 ---
+
+## Introduction
+
+**EgoGears** is a first-person outdoor video-understanding benchmark that evaluates whether models can transfer local video understanding across repeated encounters with the same physical environment. It covers slow walking, fast walking, and running under daytime and nighttime conditions, with questions designed to assess local understanding, evidence integration, and cross-recording correspondence.
 
 ## Repository Overview
 
@@ -57,6 +83,8 @@ The **question–answer annotations, evaluation results, and statistical informa
 - **Reasoning helps selectively.** Across eight matched single-video comparisons, enabling reasoning improves every configuration by a median of 7.8 points, with larger gains on ego-relative spatial relations (14.0 points) than on trajectory questions (3.7 points).
 
 For detailed analyses, interactive examples, and the benchmark construction pipeline, explore the [project website](https://lei-qi-233.github.io/EgoGears/). For model-level evaluation results, visit the [leaderboard](https://ameame1.github.io/EgoGears-Leaderboard/).
+
+---
 
 ## Contributors
 
