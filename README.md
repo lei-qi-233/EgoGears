@@ -36,7 +36,7 @@
   <a href="https://lei-qi-233.github.io/EgoGears/"><img src="https://img.shields.io/badge/🌐%20Project-Website-blue" alt="Project Website"/></a>
   <a href="https://arxiv.org/abs/2609.37938"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv" alt="arXiv Paper"/></a>
   <a href="https://huggingface.co/datasets/lei-qi-233/EgoGears"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-orange?logo=huggingface" alt="Hugging Face Dataset"/></a>
-  <a href="https://ameame1.github.io/EgoGears-Leaderboard/"><img src="https://img.shields.io/badge/Benchmark-Leaderboard-2e8b57" alt="Benchmark Leaderboard"/></a>
+  <a href="https://lei-qi-233.github.io/EgoGears/leaderboard/"><img src="https://img.shields.io/badge/Benchmark-Leaderboard-2e8b57" alt="Benchmark Leaderboard"/></a>
 </p>
 
 ---
@@ -82,7 +82,7 @@ The **question–answer annotations, evaluation results, and statistical informa
 - **The gap is not explained simply by additional videos or recording boundaries.** The paper identifies observation–evidence binding and ordered route-state tracking as the central bottlenecks.
 - **Reasoning helps selectively.** Across eight matched single-video comparisons, enabling reasoning improves every configuration by a median of 7.8 points, with larger gains on ego-relative spatial relations (14.0 points) than on trajectory questions (3.7 points).
 
-For detailed analyses, interactive examples, and the benchmark construction pipeline, explore the [project website](https://lei-qi-233.github.io/EgoGears/). For model-level evaluation results, visit the [leaderboard](https://ameame1.github.io/EgoGears-Leaderboard/).
+For detailed analyses, interactive examples, and the benchmark construction pipeline, explore the [project website](https://lei-qi-233.github.io/EgoGears/). For model-level evaluation results, visit the [leaderboard](https://lei-qi-233.github.io/EgoGears/leaderboard/).
 
 ---
 
