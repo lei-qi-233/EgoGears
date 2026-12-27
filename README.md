@@ -50,7 +50,7 @@
 
 ## Introduction
 
-**EgoGears** is a first-person outdoor video-understanding benchmark that evaluates whether models can transfer local video understanding across repeated encounters with the same physical environment. It covers slow walking, fast walking, and running under daytime and nighttime conditions, with questions designed to assess local understanding, evidence integration, and cross-recording correspondence.
+**EgoGears** (Egocentric Gaits, Environments, and Ambient Real-world Scenarios) is a first-person outdoor video-understanding benchmark that evaluates whether models can transfer local video understanding across repeated encounters with the same physical environment. It covers slow walking, fast walking, and running under daytime and nighttime conditions, with questions designed to assess local understanding, evidence integration, and cross-recording correspondence.
 
 ## Repository Overview
 
@@ -102,9 +102,10 @@ If you find EgoGears useful in your research, please cite our paper:
 
 ```bibtex
 @inproceedings{tan2027egogears,
-  title     = {Does Local Video Understanding Transfer Across Encounters? The EgoGears Benchmark},
+  title     = {Does Local Video Understanding Transfer Across Encounters? The {EgoGears} Benchmark},
   author    = {Tan, Yuedong and Qi, Lei and Liu, Yu and Wen, Di and Liu, Ruiping and Wang, Xiaoye and Chen, Yufan and Zheng, Junwei and Wu, Chengzhi and Zhang, Chen and Chen, Zhihang and Sun, Haiwen and Wu, Zongwei and Timofte, Radu and Paudel, Danda Pani and Peng, Kunyu},
   booktitle = {The Fifteenth International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=ZCbtbLdAP9}
 }
 ```
